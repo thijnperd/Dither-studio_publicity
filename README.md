@@ -18,6 +18,8 @@ manager, no server. GitHub Pages serves this folder as it is.
 | `assets/mark.svg` | The mark condensed to the 32 grid and one bit, as rect runs: the favicon and the tab icon |
 | `assets/film-scrub.mp4` | The landscape film on the page. 40 s, 1280 × 720, h264, 24 fps, 8.4 MB, keyed every 12 frames. The 1920 × 1080 master lives in the app's `publicity/out/` |
 | `assets/film-phone-scrub.mp4` | The portrait cut for phones. 40 s, 720 × 1280, h264, 24 fps, 8.1 MB, keyed every 12 frames. The 1080 × 1920 master is rendered from `mograph-phone.html` with `--phone` |
+| `assets/film-intro-scrub.mp4` | The landscape film's opening eight seconds on their own: 1280 × 720, h264, 24 fps, 448 KB (5% of the full encode), keyed every 12 frames. This is what the first scroll asks for |
+| `assets/film-phone-intro-scrub.mp4` | The same opening for a portrait stage: 720 × 1280, 321 KB, keyed every 12 frames |
 | `assets/poster.jpg` | Its landscape poster frame, used as the `og:image` and as the stage's first frame |
 | `assets/film-phone-poster.jpg` | The portrait poster, used by a portrait stage and its still fallback |
 | `assets/shot-webdemo.png` | The web demo's console at 1440 × 900, used as its poster and framed shot |
@@ -33,10 +35,15 @@ manager, no server. GitHub Pages serves this folder as it is.
   for four screens and the scroll position is the playhead, so the film runs
   forwards and backwards under the wheel. Six captions cross-fade at the
   montage's real beats.
-- **The first paint is a poster, not an 8 MB request.** The stage uses the
-  poster as its background and only asks for the encode when the visitor scrolls
-  or touches the stage. A visible `Skip to the product` link jumps straight to
-  the claim and never requests the film; a navigation jump to Demo, Proofs or
+- **The first paint is a poster, and the first scroll is 0.45 MB, not 8.4.**
+  The stage uses the poster as its background and only asks for an encode when
+  the visitor scrolls or touches the stage. What it asks for then is the
+  opening eight seconds on their own (`film-intro-scrub.mp4`, 448 KB; 321 KB
+  for the portrait cut), which covers the title and the first two captions. The
+  full forty-second encode is requested only when the playhead reaches seven
+  seconds, so the opening is fast on a phone network and a visitor who skips
+  never pays for it at all. A visible `Skip to the product` link jumps straight
+  to the claim and never requests the film; a navigation jump to Demo, Proofs or
   Examples counts as a skip too, so a product-only visitor can leave the intro
   without paying for it.
 - **There is no readout.** No timecode, no progress rule, no chapter timer, no
@@ -44,25 +51,44 @@ manager, no server. GitHub Pages serves this folder as it is.
 - **There is no second player.** The film cannot be restarted, replayed or
   scrubbed with a widget, on purpose: one control surface, one film. The
   masthead's section links move the page; the film stays with the scroll.
-- **Two encodes feed the stage, one per shape.** Scrubbing means seeking, and
-  seeking an ordinary h264 file means decoding from the last keyframe, which
-  stutters when the playhead jumps. `assets/film-scrub.mp4` is the landscape
-  720p file; `assets/film-phone-scrub.mp4` is the portrait 720 × 1280 cut. Both
-  key every 12 frames (`-g 12 -sc_threshold 0`), so every half second is
-  independently decodable. A portrait window asks for the portrait file. The
-  chosen file is requested only when the intro starts, not on page load:
+- **Four encodes feed the stage: an opening and the whole film, one pair per
+  shape.** Scrubbing means seeking, and seeking an ordinary h264 file means
+  decoding from the last keyframe, which stutters when the playhead jumps. All
+  four key every 12 frames (`-g 12 -sc_threshold 0`), so every half second is
+  independently decodable. The two intro files carry the same clock as the full
+  ones - they are the first eight seconds of the same timeline, not a separate
+  edit - so the scroll position means the same second on either element and the
+  swap at eight seconds is invisible: `site.js` requests the full encode at
+  seven, activates it once it can draw, and keeps the intro if it cannot. A
+  portrait window pairs `film-phone-intro-scrub.mp4` with
+  `film-phone-scrub.mp4`. Nothing is requested at page load; the intro pair is
+  requested when the intro starts, and the full pair only when the playhead
+  reaches its end:
   ```bash
-  # landscape
+  # landscape, the whole film
   ffmpeg -i <app>/publicity/out/dither-studio-mograph-silent.mp4 -an \
     -vf "scale=1280:720:flags=lanczos" \
     -c:v libx264 -preset slow -crf 32 -g 12 -keyint_min 12 \
     -sc_threshold 0 -pix_fmt yuv420p -movflags +faststart assets/film-scrub.mp4
+
+  # landscape, the opening eight seconds: the same picture at a fifth of the
+  # rate, and it is the only film a first scroll downloads
+  ffmpeg -i <app>/publicity/out/dither-studio-mograph-silent.mp4 -t 8 -an \
+    -vf "scale=1280:720:flags=lanczos" \
+    -c:v libx264 -preset slow -crf 38 -g 12 -keyint_min 12 \
+    -sc_threshold 0 -pix_fmt yuv420p -movflags +faststart assets/film-intro-scrub.mp4
 
   # portrait, from the phone page's master
   ffmpeg -i <app>/publicity/out/dither-studio-mograph-phone-silent.mp4 -an \
     -vf "scale=720:1280:flags=lanczos" \
     -c:v libx264 -preset slow -crf 32 -g 12 -keyint_min 12 \
     -sc_threshold 0 -pix_fmt yuv420p -movflags +faststart assets/film-phone-scrub.mp4
+
+  # portrait, the opening eight seconds
+  ffmpeg -i <app>/publicity/out/dither-studio-mograph-phone-silent.mp4 -t 8 -an \
+    -vf "scale=720:1280:flags=lanczos" \
+    -c:v libx264 -preset slow -crf 38 -g 12 -keyint_min 12 \
+    -sc_threshold 0 -pix_fmt yuv420p -movflags +faststart assets/film-phone-intro-scrub.mp4
   ```
 - **The proof sheet is the second room.** After the dark film, the page turns to
   ivory paper: oversized catalogue numbers and a sideways
@@ -213,7 +239,9 @@ npx serve .            # or: python -m http.server 8080
 ```
 
 Open `http://localhost:8080/` and confirm: the stage shows its poster before
-any MP4 is requested, the stage pins while you scroll and the film advances with
+any MP4 is requested, the first scroll requests `film-intro-scrub.mp4` (or its
+phone pair) and not the eight-megabyte film, the film hands over to the full
+encode at eight seconds without a flash, the stage pins while you scroll and the film advances with
 it, `Skip to the product` reaches the claim without loading the film, a section
 link moves the page and the `Film` link returns to the stage and starts it, the
 ghost runs once and stops when you move, no video can be replayed anywhere on the page, no timecode appears

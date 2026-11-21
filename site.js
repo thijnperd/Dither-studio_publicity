@@ -30,6 +30,7 @@
 
   var stage = $('stage');
   var video = $('scrubvideo');
+  var rest = $('scrubvideo-rest');
   var hint = $('hint');
   var beats = Array.prototype.slice.call(document.querySelectorAll('.beat'));
 
@@ -64,6 +65,16 @@
     return poster;
   }
 
+  /* The opening segment has its own, much lighter encode, one per shape, so the
+     first scroll or touch pays for eight seconds of film instead of forty.
+     A page whose markup carries no intro source simply gets the full one. */
+  function introSource() {
+    var src = video.getAttribute('data-intro-src');
+    if (!src) return filmSource();
+    if (!window.matchMedia('(orientation: portrait)').matches) return src;
+    return video.getAttribute('data-intro-phone-src') || src;
+  }
+
   /* ================= the film follows the scroll ================= */
 
   var want = null;    /* the time the scroll has asked for */
@@ -73,25 +84,60 @@
   var primed = false;
   var priming = false;
 
+  /* Two encodes, one playhead. The intro element is the eight-second opening at
+     a fraction of the weight; the second element is the whole film, so the
+     scroll position means the same second on either one. Only one is visible.
+     The full encode is requested a second before the playhead needs it, and the
+     swap happens when it can actually draw, never before. */
+  var INTRO_SECONDS = 8;
+  var active = video;
+
+  function activate(next) {
+    if (!next || next === active) return;
+    var previous = active;
+    active = next;
+    next.classList.add('is-live');
+    if (previous) previous.classList.remove('is-live');
+    flush();
+  }
+
+  function ensureFull(time) {
+    /* A skip is a promise not to fetch the film: the jump to the claim runs the
+       scroll trigger's last frame (progress 1), and without this the full
+       encode would be requested by the very act of leaving. */
+    if (!rest || !filmStarted || filmSkipped) return;
+    if (time >= INTRO_SECONDS - 1) {
+      if (!rest.getAttribute('src')) {
+        rest.poster = filmPoster();
+        rest.preload = 'auto';
+        rest.src = filmSource();
+      }
+      if (rest.readyState >= 1) activate(rest);
+    } else if (active === rest) {
+      activate(video);
+    }
+  }
+
   function flush() {
     queued = 0;
-    if (!video || want === null) return;
+    if (!active || want === null) return;
     /* a seek asked for before the stream has data is dropped silently, so the
        request stays queued and loadeddata/seeked come back for it */
-    if (video.readyState < 1) return;
+    if (active.readyState < 1) return;
     /* one seek at a time: setting currentTime on every frame while the last
        seek is still open buries a phone decoder in requests, and the frame
        that finally settles can be an older one. seeked calls this again with
        the latest target, so a fast scroll still lands where it finished. */
-    if (video.seeking) return;
-    if (Math.abs(video.currentTime - want) > 0.04) {
-      try { video.currentTime = want; } catch (error) { /* a refused seek is not fatal */ }
+    if (active.seeking) return;
+    if (Math.abs(active.currentTime - want) > 0.04) {
+      try { active.currentTime = want; } catch (error) { /* a refused seek is not fatal */ }
     }
   }
 
   function paintStage(progress) {
     want = Math.max(0, Math.min(DURATION, progress * DURATION));
-    if (!queued) queued = window.requestAnimationFrame(flush);
+    ensureFull(want);
+    if (!queued) queued = requestAnimationFrame(flush);
   }
 
   /* iOS will not paint a frame from a paused, muted inline video until it has
@@ -148,7 +194,7 @@
     filmStarted = true;
     video.poster = filmPoster();
     video.preload = 'auto';
-    video.src = source;
+    video.src = introSource();
     video.pause();
   }
 
@@ -158,6 +204,23 @@
     video.addEventListener('loadeddata', flush);
     video.addEventListener('seeked', flush);
     video.addEventListener('error', degrade);
+
+    /* The second encode stays empty and unrequested until the playhead nears
+       the intro's end, so a visitor who skips never asks for it at all. */
+    if (rest) {
+      rest.preload = 'none';
+      /* The handover is driven by the file, not by the next scroll tick: the
+         moment the full encode can draw a frame and the playhead is past the
+         intro, it becomes the visible one. A visitor who stops scrolling at
+         second nine still gets the picture rather than a stalled intro. */
+      var takeOver = function () {
+        if (want !== null && want >= INTRO_SECONDS - 1) activate(rest);
+      };
+      rest.addEventListener('loadeddata', takeOver);
+      rest.addEventListener('canplay', takeOver);
+      rest.addEventListener('seeked', function () { if (active === rest) flush(); });
+      rest.addEventListener('error', degrade);
+    }
 
     window.addEventListener('scroll', function () {
       if (window.scrollY > 2) startFilm();
@@ -585,7 +648,7 @@
     state: function () {
       var current = document.querySelector('.masthead__nav a[aria-current]');
       return {
-        stageTime: video ? +video.currentTime.toFixed(2) : 0,
+        stageTime: active ? +active.currentTime.toFixed(2) : 0,
         beats: beats.length,
         mode: mode,
         pinned: !!pinTrigger,
@@ -593,8 +656,9 @@
         filmStarted: filmStarted,
         filmSkipped: filmSkipped,
         videosOnPage: document.querySelectorAll('video').length,
-        film: video && video.currentSrc ? video.currentSrc.split('/').pop() : null,
-        dims: video && video.videoWidth ? video.videoWidth + '×' + video.videoHeight : null,
+        film: active && active.currentSrc ? active.currentSrc.split('/').pop() : null,
+        filmPart: active === rest ? 'rest' : 'intro',
+        dims: active && active.videoWidth ? active.videoWidth + '×' + active.videoHeight : null,
         motion: document.documentElement.classList.contains('motion'),
         demo: demo ? demo.getAttribute('data-state') : null,
         demoFrame: !!(demo && demo.querySelector('iframe')),

@@ -196,6 +196,16 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   object-fit: cover;
 }
 
+/* The second encode sits exactly over the first and is hidden until the
+   playhead passes the intro's end; one of the two is ever visible. */
+.stage__video[data-part="rest"] {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.stage__video[data-part="rest"].is-live { visibility: visible; }
+
 .stage__spot {
   position: absolute;
   inset: 0;

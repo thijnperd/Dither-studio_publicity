@@ -92,8 +92,13 @@
   <section class="stage" id="stage" aria-label="The film, driven by scroll">
     <video class="stage__video" id="scrubvideo"
            data-poster-phone="assets/film-phone-poster.jpg"
+           data-intro-src="assets/film-intro-scrub.mp4"
+           data-intro-phone-src="assets/film-phone-intro-scrub.mp4"
            data-src="assets/film-scrub.mp4" preload="none" muted playsinline
            disablepictureinpicture aria-hidden="true"></video>
+    <!-- The whole film, drawn only when the playhead passes the intro's end. -->
+    <video class="stage__video" id="scrubvideo-rest" data-part="rest" preload="none"
+           muted playsinline disablepictureinpicture aria-hidden="true"></video>
     <div class="stage__scrim" aria-hidden="true"></div>
     <div class="stage__spot" aria-hidden="true"></div>
     <a class="stage__skip" id="skip-intro" data-skip-film href="#claim">Skip to the product <span aria-hidden="true">↓</span></a>
