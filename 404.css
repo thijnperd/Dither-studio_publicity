@@ -71,7 +71,7 @@ body {
   margin: 0;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: var(--paper);
   /* a little tooth in the sheet, not a gradient */
   background-image: radial-gradient(circle, rgba(11, 13, 18, 0.1) 0.65px, transparent 0.9px);
@@ -312,11 +312,7 @@ a { color: var(--ink); }
   top: var(--y, 0px);
   width: clamp(120px, 13vw, 180px);
   aspect-ratio: 1;
-  overflow: hidden;
-  border: 1px solid var(--ink);
-  border-radius: 50%;
-  background: var(--ink);
-  box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px var(--ink);
+  overflow: visible;
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, -50%);
@@ -325,19 +321,29 @@ a { color: var(--ink); }
 
 .missing__loupe.is-visible {
   opacity: 1;
-  background-image: url("assets/poster.jpg");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 260%;
+}
+
+.missing__loupe-lens {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--ink) url("assets/poster.jpg") center / 260% no-repeat;
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px var(--ink);
 }
 
 .missing__loupe span {
   position: absolute;
-  bottom: -1.9rem;
+  top: calc(100% + 10px);
   left: 50%;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
   color: var(--ink);
-  font: 400 11px/1 var(--mono);
-  letter-spacing: 0.1em;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   transform: translateX(-50%);
   white-space: nowrap;

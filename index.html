@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Dither Studio: the press, the film, the proof</title>
-<meta name="description" content="A dithering press for Windows and macOS, with the web build running in the browser. 46 algorithms, 30 palettes, plugins, text mode and video. It runs offline.">
+<meta name="description" content="A dithering press for Windows and macOS, with the web build running in the browser. 47 algorithms, 30 palettes, layers with object detection, 24 plugin packages, text mode and video. It runs offline.">
 <meta name="theme-color" content="#0B0D12">
 <meta name="author" content="Thijn Köhne">
 <link rel="canonical" href="https://thijnperd.github.io/Dither-studio_publicity/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dither Studio">
 <meta property="og:title" content="Dither Studio">
-<meta property="og:description" content="Every mark placed by an algorithm. 46 of them, 30 palettes, plugins, and a text mode. Try the web demo in the page.">
+<meta property="og:description" content="Every mark placed by an algorithm. 47 of them, 30 palettes, object-detection layers, 24 plugin packages, text mode and video. Try the web demo in the page.">
 <meta property="og:url" content="https://thijnperd.github.io/Dither-studio_publicity/">
 <meta property="og:image" content="https://thijnperd.github.io/Dither-studio_publicity/assets/poster.jpg">
 <meta property="og:image:width" content="1920">
@@ -54,7 +54,7 @@
 <link rel="apple-touch-icon" href="assets/mark-192.png">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Dither Studio","author":{"@type":"Person","name":"Thijn Köhne"},"applicationCategory":"GraphicsApplication","operatingSystem":"Windows, macOS","softwareVersion":"0.5.1","description":"An offline dithering press: 46 algorithms, 30 palettes, plugins, text mode and video, drawing every mark from a palette's own entries.","url":"https://thijnperd.github.io/Dither-studio_publicity/","downloadUrl":"https://github.com/thijnperd/dither-studio/releases/latest","image":"https://thijnperd.github.io/Dither-studio_publicity/assets/poster.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Dither Studio","author":{"@type":"Person","name":"Thijn Köhne"},"applicationCategory":"GraphicsApplication","operatingSystem":"Windows, macOS","softwareVersion":"1.0.2","description":"An offline dithering press: 47 algorithms, 30 built-in palettes, object-detection layers, 24 plugin packages, text mode, still animation and video, drawing every mark from a palette's own entries.","url":"https://thijnperd.github.io/Dither-studio_publicity/","downloadUrl":"https://github.com/thijnperd/dither-studio/releases/latest","image":"https://thijnperd.github.io/Dither-studio_publicity/assets/poster.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
 </script>
 </head>
 <body class="no-js">
@@ -73,6 +73,7 @@
   <nav class="masthead__nav" id="site-menu" aria-label="Sections">
     <a href="#stage">Film</a>
     <a href="#press">Demo</a>
+    <a href="#layers">Layers</a>
     <a href="#plugins">Plugins</a>
     <a href="#proofs">Proofs</a>
     <a href="#examples">Examples</a>
@@ -89,15 +90,15 @@
 
 <main id="top">
 
-  <section class="stage" id="stage" aria-label="The film, driven by scroll">
-    <video class="stage__video" id="scrubvideo"
+  <section class="stage" id="stage" aria-label="The film, driven by scroll" tabindex="-1">
+    <video class="stage__video" id="scrubvideo" width="1280" height="720"
            data-poster-phone="assets/film-phone-poster.jpg"
            data-intro-src="assets/film-intro-scrub.mp4"
            data-intro-phone-src="assets/film-phone-intro-scrub.mp4"
            data-src="assets/film-scrub.mp4" preload="none" muted playsinline
            disablepictureinpicture aria-hidden="true"></video>
     <!-- The whole film, drawn only when the playhead passes the intro's end. -->
-    <video class="stage__video" id="scrubvideo-rest" data-part="rest" preload="none"
+    <video class="stage__video" id="scrubvideo-rest" width="1280" height="720" data-part="rest" preload="none"
            muted playsinline disablepictureinpicture aria-hidden="true"></video>
     <div class="stage__scrim" aria-hidden="true"></div>
     <div class="stage__spot" aria-hidden="true"></div>
@@ -140,11 +141,11 @@
 
   <section class="claim" id="claim" aria-labelledby="claim-title" tabindex="-1">
     <h2 id="claim-title" class="claim__title" data-clip>A dither filter averages a picture into a few greys. This one decides where every mark goes.</h2>
-    <p class="claim__body" data-reveal>Forty-six algorithms, from a Bayer screen to error diffusion to three that read the picture’s own structure. Every one is a published method with a name in the menu, and the catalogue on this page is the one the app ships.</p>
+    <p class="claim__body" data-reveal>Forty-seven algorithms: Bayer screens, error diffusion, three structure-aware screens that follow the picture’s own contours, and a No dither passthrough for layered proofs. Every one is a named method in the menu, and the catalogue on this page is the one the app ships.</p>
     <div class="claim__take" data-reveal>
       <a class="button" id="download" href="https://github.com/thijnperd/dither-studio/releases/latest">
         <span class="js-platform">Download for Windows</span>
-        <span class="button__meta js-meta">Version 0.5.1 · 108 MB · free</span>
+        <span class="button__meta js-meta">Version 1.0.2 · 108 MB · free</span>
       </a>
       <a class="claim__demo" href="#press">Try the web demo <span aria-hidden="true">→</span></a>
       <p class="claim__fine">Windows and macOS. The build is unsigned, so the system asks once. It draws the same with the cable out.</p>
@@ -152,10 +153,10 @@
     <p class="device-note">Dither Studio is a desktop app for Windows and macOS. It does not run on phones or tablets; the web demo is a browser preview.</p>
   </section>
 
-  <section class="demo" id="press" aria-labelledby="demo-title" data-demo data-state="idle">
+  <section class="demo" id="press" aria-labelledby="demo-title" data-demo data-state="idle" tabindex="-1">
     <div class="demo__head">
       <h2 id="demo-title" data-clip>Try the press before you take it.</h2>
-      <p class="demo__lede" data-reveal>The web build, one click away. Same 46 algorithms and 30 palettes as the desktop app, with no install and nothing uploaded. <a href="https://thijnperd.github.io/dither-studio/" target="_blank" rel="noopener">Open it in its own tab</a> if you would rather keep it.</p>
+      <p class="demo__lede" data-reveal>The web build, one click away. Forty-seven algorithms, 30 palettes and 16 core effects with no install and nothing uploaded: six recipes on a desktop browser, 27 unlocked on phones and tablets. <a href="https://thijnperd.github.io/dither-studio/" target="_blank" rel="noopener">Open it in its own tab</a> if you would rather keep it.</p>
     </div>
 
     <div class="demo__window">
@@ -165,7 +166,7 @@
         <button class="demo__close" type="button" data-demo-close hidden>Close</button>
       </div>
       <div class="demo__stage" data-demo-stage>
-        <img src="assets/shot-webdemo.png" alt="The Dither Studio web demo: Oedipus and the Sphinx printed in pale blue on navy, with the console rail on the left." width="1440" height="900" loading="lazy" decoding="async">
+        <img src="assets/shot-webdemo.png" alt="The Dither Studio web demo: Oedipus and the Sphinx printed in blueprint ink on navy, with the console rail on the left." width="1440" height="900" loading="lazy" decoding="async">
         <div class="demo__veil">
           <a class="demo__start" data-demo-start data-impeccable-ignore="hard-offset-shadow" href="https://thijnperd.github.io/dither-studio/" target="_blank" rel="noopener">
             <span class="demo__start-label">Start the press</span>
@@ -176,10 +177,22 @@
         </div>
       </div>
       <div class="demo__bar demo__bar--foot">
-        <span>46 algorithms / 30 palettes / 17 effects</span>
+        <span>47 algorithms / 30 palettes / 16 core effects</span>
         <a href="https://thijnperd.github.io/dither-studio/" target="_blank" rel="noopener">Open in a new tab</a>
       </div>
     </div>
+  </section>
+
+  <section class="panel" id="layers" aria-labelledby="layers-title" tabindex="-1">
+    <div class="panel__body">
+      <h2 id="layers-title" data-clip>Isolate a figure. Press each layer on its own.</h2>
+      <p data-reveal>In the desktop app, Layers &amp; Object Detection segments foreground subjects offline, or lets you pick regions, flood-fill outlines with the bucket tool, fill holes in one click, and refine masks with Paint and Erase.</p>
+      <p data-reveal>Every object layer and the background hold their own algorithm, palette, tone grade, effects stack, glow, opacity and feather, including No dither to leave the original painting behind a dithered figure. A dedicated Full image layer runs post-mask effects across the whole composite, and exports save clean without the mask overlay.</p>
+    </div>
+    <figure class="panel__figure">
+      <img src="assets/shot-layers.png" alt="Dither Studio desktop window in Layers mode: Oedipus and the Sphinx with three detected object layers dithered in Blueprint, C64 and Game Boy over the untouched original painting background, with the Layers panel open on the right." width="2010" height="1323" loading="lazy" decoding="async" data-clip>
+      <figcaption>Layers &amp; Object Detection. Each subject carries its own press settings; the background stays on Original image.</figcaption>
+    </figure>
   </section>
 
   <section class="panel panel--flip" aria-labelledby="type-title">
@@ -189,7 +202,7 @@
       <p data-reveal>Export writes the grid as plain text, one line per row, which is a format that survives being pasted anywhere.</p>
     </div>
     <figure class="panel__figure">
-      <img src="assets/shot-text.png" alt="Text mode: the proof printed as characters, with the ramp and cell size controls." width="2010" height="1323" loading="lazy" decoding="async" data-clip>
+      <img src="assets/shot-text.png" alt="Text mode: the proof printed as ASCII characters on dark ink, with the Type panel ramp and cell size controls open on the right." width="2010" height="1323" loading="lazy" decoding="async" data-clip>
       <figcaption>Text mode on the same painting. The grid is the proof, and the .txt export is that grid.</figcaption>
     </figure>
   </section>
@@ -197,79 +210,104 @@
   <section class="panel" aria-labelledby="ink-title">
     <div class="panel__body">
       <h2 id="ink-title" data-clip>A palette is a fact.</h2>
-      <p data-reveal>Every colour in a proof is one of the palette’s own entries. The Game Boy palette is the four greens the hardware could show; the C64 palette is the sixteen the VIC-II produced. Nothing is invented and nothing is blended.</p>
+      <p data-reveal>Every colour in a proof is one of the palette’s own entries. The Game Boy palette is the four greens the hardware could show; the C64 palette is the sixteen the VIC-II produced. Thirty built-in sets ship with the engine, plus 25 inspired palettes across five installable packs and Lospec or custom imports up to 64 inks.</p>
       <p data-reveal>For flat areas that need more tones than the palette has, the mixing plans alternate between entries so the average lands where it should. A flat 128 reads as 128 from a metre away.</p>
     </div>
     <figure class="panel__figure">
-      <img src="assets/shot-mono.png" alt="A proof in a single-ink mode, with the palette swatches and the pixel size control." width="2010" height="1323" loading="lazy" decoding="async" data-clip>
+      <img src="assets/shot-mono.png" alt="Riemersma error diffusion in 1-bit black and white at pixel size 3, with the Ink panel open on the right." width="2010" height="1323" loading="lazy" decoding="async" data-clip>
       <figcaption>A two-ink proof. The tone survives the reduction, which is the whole job.</figcaption>
     </figure>
   </section>
 
   <section class="panel panel--flip" aria-labelledby="video-title">
     <div class="panel__body">
-      <h2 id="video-title" data-clip>It will dither a video while it plays.</h2>
-      <p data-reveal>Drop a clip in, or point it at a webcam. The frame loop renders at the speed the machine can hold and drops frames instead of queueing them, so playback stays honest about what it can do.</p>
-      <p data-reveal>Recording writes the result to WebM. There are three temporal rules for how the recipe moves between frames, and a frame index always produces the same recipe, so a recording can be repeated.</p>
+      <h2 id="video-title" data-clip>Motion from a clip, a webcam, or a still.</h2>
+      <p data-reveal>Drop a clip in, or point it at a webcam. The frame loop renders at the speed the machine can hold and drops frames instead of queueing them, capped at 720 px so playback stays honest. Three temporal rules decide how the screen behaves between frames, and a frame index always produces the same recipe.</p>
+      <p data-reveal>Animate the Still opens a 1 to 12 second timeline over any picture, with tracks across eleven settings and four eases. Recording and still takes both export as seekable WebM files with their real duration written into the container.</p>
     </div>
     <figure class="panel__figure">
-      <img src="assets/shot-video.png" alt="Video mode: a frame being dithered live, with playback controls under the proof." width="2010" height="1323" loading="lazy" decoding="async" data-clip>
-      <figcaption>Video mode. The working frame is capped at 720 px so the loop can keep up with the clock.</figcaption>
+      <img src="assets/shot-video.png" alt="Animate the Still timeline in the Amber CRT preset: a dithered amber proof with Strength and Seed drift tracks in the Motion panel and the transport bar beneath the canvas." width="2010" height="1323" loading="lazy" decoding="async" data-clip>
+      <figcaption>Animate the Still over an Amber CRT proof. Eleven animatable parameters and seekable WebM export.</figcaption>
     </figure>
   </section>
 
-  <section class="panel panel--full" id="plugins" aria-labelledby="plugins-title">
+  <section class="panel panel--full" id="plugins" aria-labelledby="plugins-title" tabindex="-1">
     <div class="panel__body">
       <h2 id="plugins-title" data-clip>Plugins are packages, not scripts.</h2>
-      <p data-reveal>File ▸ Plugin Manager installs declarative JSON packages that switch on a built-in tool or add recipes and inks. Installed packages stay on the machine, and nothing inside one can run.</p>
+      <p data-reveal>File ▸ Plugin Manager installs declarative JSON packages from GitHub with an offline bundled fallback, grouped into Functionality and Presets &amp; color schemes. Installed tools launch straight from the manager or the Studio Menu (Ctrl+Shift+M), and no downloaded JavaScript ever runs.</p>
       <div class="plugin-grid">
         <article class="plugin-card" data-reveal>
-          <h3>Ink Extractor</h3>
-          <p>Pulls a limited palette from the open image through four extraction methods, then hands it to the normal palette importer.</p>
+          <h3>Crepuscular Rays &amp; Epsilon Glow</h3>
+          <p>Adaptive radial light shafts in Euphoria, Prismatic, Source light and Solar modes with a clickable origin, paired with two-octave bloom and chromatic halation.</p>
         </article>
         <article class="plugin-card" data-reveal>
-          <h3>Shape Press</h3>
-          <p>Adds barcode, cross-stitch, halftone and bitmap shapes to the effect stack, hidden until its package is installed.</p>
+          <h3>Riso Misprint &amp; Paper Distress</h3>
+          <p>Subtractive two-plate halftone overprints with registration slip in Duotone, Black ink, Teal &amp; amber and Crimson &amp; ink, plus xerox dust and parchment wear.</p>
         </article>
         <article class="plugin-card" data-reveal>
-          <h3>Color Scheme Maker</h3>
-          <p>Drafts lockable inks with harmony rules, a Lospec or pasted palette, image seeding, a contrast meter and tone/hue sorting. Saved schemes can be renamed, reopened or deleted from File ▸ Manage Color Schemes; the result can leave as a palette pack.</p>
+          <h3>Phosphor Mask &amp; Modulation Lines</h3>
+          <p>Luminance-compensated CRT triads in Aperture grille, Shadow mask and arcade Slot mask variants, beside oscilloscope and FM signal scanlines.</p>
+        </article>
+        <article class="plugin-card" data-reveal>
+          <h3>Shape Press &amp; Neo Glow</h3>
+          <p>Redraws the proof as barcode, cross-stitch, halftone, bitmap, diamond or concentric rings, or overlays luminous ASCII, Matrix, Cyber and Medieval runes.</p>
+        </article>
+        <article class="plugin-card" data-reveal>
+          <h3>Guilloche Plate</h3>
+          <p>Engraves counter-rotating banknote rosettes, wave ribbons or orbital spirograph rings around a movable origin you can click onto the proof.</p>
+        </article>
+        <article class="plugin-card" data-reveal>
+          <h3>Ink Extractor &amp; Color Scheme Maker</h3>
+          <p>Pulls palettes from open photos through four clustering methods, drafts lockable schemes with a contrast meter, imports Lospec slugs and exports shareable packs.</p>
         </article>
       </div>
-      <p class="plugin-note" data-reveal>The bundled catalogue has seven packages: three tools and four preset packs. The Presets picker keeps the built-in recipes first and gives each installed pack its own heading. Preset and palette packs add recipes or inks, and a pack exported by one Dither Studio installs from a file in another. Removing a pack takes its heading and entries with it.</p>
+      <div class="plugin-packs" data-reveal>
+        <div class="plugin-packs__col">
+          <h3>Five inspired palette packs (25 ink sets)</h3>
+          <p>Inspired by Studio AAA’s free downloads: Paradise Palettes, Spooky Halloween, Moody Matrix, Autumn Palettes, and Medieval Palettes.</p>
+        </div>
+        <div class="plugin-packs__col">
+          <h3>Eight preset packs (23 recipes)</h3>
+          <p>Euphoria &amp; Light, Dreamy Cyberpunk, Retro Noctua Dark Fantasy, Dread.jpg Punk Print, Marathon Graphic Press, Niko’s Glitch Universe, Caroline’s Undead Dithering, and 2_s0ur’s Broken Signal.</p>
+        </div>
+      </div>
+      <p class="plugin-note" data-reveal>The bundled catalogue holds 24 packages: 11 tools, 5 palette packs and 8 preset packs. The Presets picker keeps the 25 built-in recipes first and gives each installed pack its own heading; Color Scheme Maker exports new palettes as JSON packs that install from a file in another copy of Dither Studio.</p>
     </div>
   </section>
 
-  <section class="proofs" id="proofs" aria-labelledby="proofs-title">
+  <section class="proofs" id="proofs" aria-labelledby="proofs-title" tabindex="-1">
     <div class="proofs__inner">
     <div class="proofs__head">
       <h2 id="proofs-title" data-clip>The press, in numbers</h2>
-      <p data-reveal>These are the catalogues inside the engine. The tests count them, so what is on this page is what the app ships.</p>
+      <p data-reveal>These are the catalogues inside the engine and desktop app. The bundled packs add 25 inspired palettes and 23 extra recipes on top of the built-in press.</p>
     </div>
 
     <dl class="stats" aria-label="Catalogues in the app">
-      <div data-reveal><dt>Algorithms</dt><dd>46</dd></div>
+      <div data-reveal><dt>Algorithms</dt><dd>47</dd></div>
       <div data-reveal><dt>Palettes</dt><dd>30</dd></div>
-      <div data-reveal><dt>Effects</dt><dd>17</dd></div>
+      <div data-reveal><dt>Effects</dt><dd>25</dd></div>
       <div data-reveal><dt>Tone maps</dt><dd>13</dd></div>
       <div data-reveal><dt>Presets</dt><dd>25</dd></div>
+      <div data-reveal><dt>Plugins</dt><dd>24</dd></div>
     </dl>
 
     <div class="proofs__shelf-head">
       <div class="proofs__shelf-copy">
         <h3>One press, many readings.</h3>
-        <p>Four selected proofs, every mark one of the palette’s own entries. <a href="#examples">The full shelf is below</a>.</p>
+        <p>Six selected proofs, every mark placed by the engine. Click any plate to inspect it at full size; <a href="#examples">the full shelf is below</a>.</p>
       </div>
       <div class="proofs__controls" data-rail-controls hidden>
         <button type="button" data-rail-prev aria-controls="proofs-rail" aria-label="Previous proof">←</button>
-        <span class="proofs__count" data-rail-count aria-live="polite" aria-atomic="true">01 / 04</span>
+        <span class="proofs__count" data-rail-count>01 / 06</span>
         <button type="button" data-rail-next aria-controls="proofs-rail" aria-label="Next proof">→</button>
       </div>
     </div>
 
     <div class="proofs__rail" id="proofs-rail" tabindex="0" role="region" aria-describedby="proofs-hint" aria-label="Proofs from the app, scrolling sideways">
       <figure class="proof">
-        <img src="assets/proof-thor.png" alt="Thor’s Fight with the Giants, dithered in an orange and gold ordered screen." width="1011" height="1462" loading="lazy" decoding="async">
+        <button type="button" class="proof__open" data-proof-open aria-label="Inspect Thor’s Fight with the Giants at full size">
+          <img src="assets/proof-thor.png" alt="Thor’s Fight with the Giants, dithered in an orange and gold ordered screen." width="1011" height="1462" loading="lazy" decoding="async" data-impeccable-ignore="hard-offset-shadow">
+        </button>
         <figcaption>
           <b>Thor’s Fight with the Giants.</b>
           <span class="proof__spec">Ordered screen · dense palette</span>
@@ -277,7 +315,9 @@
         </figcaption>
       </figure>
       <figure class="proof">
-        <img src="assets/proof-bloom.png" alt="Oedipus and the Sphinx, dithered in blue with a coarse ordered screen." width="1200" height="800" loading="lazy" decoding="async">
+        <button type="button" class="proof__open" data-proof-open aria-label="Inspect Oedipus and the Sphinx at full size">
+          <img src="assets/proof-bloom.png" alt="Oedipus and the Sphinx, dithered in blue with a coarse ordered screen." width="1200" height="800" loading="lazy" decoding="async" data-impeccable-ignore="hard-offset-shadow">
+        </button>
         <figcaption>
           <b>Oedipus and the Sphinx.</b>
           <span class="proof__spec">Coarse ordered screen · blue</span>
@@ -285,35 +325,59 @@
         </figcaption>
       </figure>
       <figure class="proof">
-        <img src="examples/oedipus-gold-leaf.png" alt="Oedipus in profile, dithered in gold on black with a line screen." width="900" height="600" loading="lazy" decoding="async">
+        <button type="button" class="proof__open" data-proof-open aria-label="Inspect Oedipus, Crepuscular Euphoria at full size">
+          <img src="examples/oedipus-crepuscular-euphoria.jpg" alt="Oedipus and the Sphinx with Bayer 4 dithering, Crepuscular Rays in Euphoria mode and Epsilon Glow bloom." width="1080" height="831" loading="lazy" decoding="async" fetchpriority="low" data-impeccable-ignore="hard-offset-shadow">
+        </button>
+        <figcaption>
+          <b>Oedipus, Crepuscular Euphoria.</b>
+          <span class="proof__spec">Bayer 4 · Crepuscular Rays + Epsilon Glow</span>
+          <span class="proof__note">Volumetric light shafts marching out from the wing.</span>
+        </figcaption>
+      </figure>
+      <figure class="proof">
+        <button type="button" class="proof__open" data-proof-open aria-label="Inspect Council, Riso Teal &amp; Amber at full size">
+          <img src="examples/council-riso-teal-amber.jpg" alt="The Council of the Gods printed as a two-plate risograph misprint in teal and amber over warm paper." width="1080" height="506" loading="lazy" decoding="async" fetchpriority="low" data-impeccable-ignore="hard-offset-shadow">
+        </button>
+        <figcaption>
+          <b>Council, Riso Teal &amp; Amber.</b>
+          <span class="proof__spec">Atkinson · Two-plate Riso Misprint</span>
+          <span class="proof__note">Subtractive ink overprint with deliberate slip.</span>
+        </figcaption>
+      </figure>
+      <figure class="proof">
+        <button type="button" class="proof__open" data-proof-open aria-label="Inspect Oedipus in gold leaf at full size">
+          <img src="examples/oedipus-gold-leaf.png" alt="Oedipus in profile, dithered in gold on black with a blue-noise screen." width="900" height="600" loading="lazy" decoding="async" fetchpriority="low" data-impeccable-ignore="hard-offset-shadow">
+        </button>
         <figcaption>
           <b>Oedipus in gold leaf.</b>
-          <span class="proof__spec">Line screen · gold on black</span>
+          <span class="proof__spec">Blue noise · gold on black</span>
           <span class="proof__note">The profile pressed like leaf.</span>
         </figcaption>
       </figure>
       <figure class="proof">
-        <img src="examples/adam-the-gap.png" alt="The Creation of Adam, dithered in ice blue with a smooth diffusion screen." width="1000" height="666" loading="lazy" decoding="async">
+        <button type="button" class="proof__open" data-proof-open aria-label="Inspect The Creation, in ice at full size">
+          <img src="examples/adam-the-gap.png" alt="The Creation of Adam, dithered in ice blue with a smooth diffusion screen." width="1000" height="666" loading="lazy" decoding="async" fetchpriority="low" data-impeccable-ignore="hard-offset-shadow">
+        </button>
         <figcaption>
           <b>The Creation, in ice.</b>
-          <span class="proof__spec">Diffusion · eight greys</span>
+          <span class="proof__spec">Smooth diffusion · eight greys</span>
           <span class="proof__note">The touch left open.</span>
         </figcaption>
       </figure>
     </div>
-    <p class="proofs__hint" id="proofs-hint">Drag or swipe the shelf, use the arrows, or scroll sideways. On a fine pointer, the loupe follows.</p>
+    <p class="proofs__hint" id="proofs-hint">Drag or swipe the shelf, click any plate to inspect 1:1 pixels, or use the arrows. On a fine pointer, the loupe follows.</p>
 
-    <section class="examples" id="examples" aria-labelledby="examples-title">
+    <section class="examples" id="examples" aria-labelledby="examples-title" tabindex="-1">
       <div class="examples__head">
         <div class="examples__title-block">
           <h3 id="examples-title" data-clip>Every proof in the folder.</h3>
         </div>
         <div class="examples__intro" data-reveal>
-          <p class="examples__tally" aria-live="polite">
+          <p class="examples__tally">
             <span class="examples__tally-num" id="shelf-count">…</span>
             <span class="examples__tally-label" id="shelf-count-note">reading the folder</span>
           </p>
-          <p>Every still and clip in <code>examples/</code> appears here, the 0.3.0 plates leading the shelf, with no list to keep in step. <a href="https://github.com/thijnperd/Dither-studio_publicity/tree/main/examples">Open the folder</a>.</p>
+          <p>Every still and clip in <code>examples/</code> appears here, the 1.0 plates leading the shelf, with no list to keep in step. <a href="https://github.com/thijnperd/Dither-studio_publicity/tree/main/examples">Open the folder</a>.</p>
         </div>
       </div>
       <div class="examples__bar">
@@ -323,15 +387,18 @@
           <button type="button" data-filter="motion" aria-pressed="false">Motion</button>
         </div>
         <div class="examples__bar-tools">
-          <p class="examples__bar-note">Drag or swipe · each plate opens the full file</p>
+          <p class="examples__bar-note">Drag or swipe · click any plate to inspect it full size</p>
           <div class="examples__controls" data-shelf-controls hidden>
-            <button type="button" data-shelf-prev aria-controls="shelf-grid" aria-label="Previous proof">←</button>
-            <span class="examples__count" data-shelf-count aria-live="polite" aria-atomic="true">01 / 25</span>
-            <button type="button" data-shelf-next aria-controls="shelf-grid" aria-label="Next proof">→</button>
+            <button type="button" data-shelf-prev aria-controls="shelf-rail" aria-label="Previous proof">←</button>
+            <span class="examples__count" data-shelf-count>01 / 33</span>
+            <button type="button" data-shelf-next aria-controls="shelf-rail" aria-label="Next proof">→</button>
           </div>
         </div>
       </div>
-      <ul class="examples__grid" id="shelf-grid" data-filter="all" aria-labelledby="examples-title" tabindex="0"></ul>
+      <div class="examples__rail" id="shelf-rail" tabindex="0" role="region" aria-labelledby="examples-title">
+        <ul class="examples__grid" id="shelf-grid" data-filter="all" role="list"></ul>
+      </div>
+      <p class="visually-hidden" id="shelf-live" aria-live="polite"></p>
       <p class="examples__status" id="shelf-status">Reading the shelf…</p>
       <noscript>
         <p class="examples__status">The shelf is read by a script, which your browser has turned off. The files are in <a href="https://github.com/thijnperd/Dither-studio_publicity/tree/main/examples">the examples folder</a>.</p>
@@ -365,7 +432,7 @@
           <span class="fact__num">0</span>
           <div>
             <h3>Tracking</h3>
-            <p>No fonts, no analytics, no licence check. The installed app checks GitHub for a new release (and downloads one only when you approve it), and one Lospec palette when you ask it to import one; your images are never sent anywhere. The web demo above loads only when you start it.</p>
+            <p>No fonts, no analytics, no licence check. The desktop app checks GitHub for releases (and verifies SHA-256 checksums before installing when you approve), reads the plugin catalogue with a bundled offline fallback, and fetches a Lospec palette only when you ask. The web demo above loads only when you start it.</p>
           </div>
         </div>
       </div>
@@ -384,32 +451,33 @@
         </li>
         <li data-reveal>
           <h3>Pick the build for your machine</h3>
-          <p>Installers are 108 MB on Windows; the macOS disk images are 124 MB for Apple silicon and 127 MB for Intel. The portable executable needs no install at all.</p>
+          <p>Installers are 108 MB on Windows; the macOS disk images are 124 MB for Apple silicon and 128 MB for Intel. The portable executable needs no install at all.</p>
         </li>
         <li data-reveal>
-          <h3>It updates itself</h3>
-          <p>Help ▸ Check for Updates asks the public release page for a newer build and installs it when you agree. A new version keeps your images and settings, and an offline press is never interrupted.</p>
+          <h3>Verified updates</h3>
+          <p>Help ▸ Check for Updates reads the public GitHub release, checks the downloaded file against the release’s published SHA256SUMS.txt, and installs it only after the hash matches and you agree. An offline press is never interrupted.</p>
         </li>
         <li data-reveal>
           <h3>Video works at 720 px while it plays</h3>
-          <p>The frame is capped so the loop can keep up with the clock. A still is printed at full resolution; a moving frame is not.</p>
+          <p>Live clips and webcam streams are capped so the loop keeps up with the clock. Animate the Still exports seekable WebM takes at full working resolution.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <section class="take" id="take" aria-labelledby="take-title">
+  <section class="take" id="take" aria-labelledby="take-title" tabindex="-1">
     <h2 id="take-title" data-clip>Take the press home</h2>
-    <p class="take__lede" data-reveal>One installer. It works offline and writes PNG files to your disk.</p>
+    <p class="take__lede" data-reveal>One installer. It works offline and writes PNG, text and WebM files to your disk.</p>
     <div class="take__actions" data-reveal>
       <a class="button" href="https://github.com/thijnperd/dither-studio/releases/latest">
         <span class="js-platform">Download for Windows</span>
-        <span class="button__meta js-meta">Version 0.5.1 · 108 MB · free</span>
+        <span class="button__meta js-meta">Version 1.0.2 · 108 MB · free</span>
       </a>
+      <a class="sub" href="https://github.com/thijnperd/dither-studio/releases/latest">Release notes for 1.0.2</a>
       <a class="sub" href="https://github.com/thijnperd/dither-studio/releases">Other builds: portable exe, macOS disk image</a>
       <a class="sub" href="https://thijnperd.github.io/dither-studio/" target="_blank" rel="noopener">Try the web demo first</a>
     </div>
-    <p class="take__fine" data-reveal>There is no server in this product. The installed app checks the public GitHub release page for updates, and the Lospec palette you ask it to import, and otherwise works from your disk; the web demo above loads only when you start it.</p>
+    <p class="take__fine" data-reveal>There is no server in this product. The installed app checks GitHub for SHA-256 verified updates, reads the plugin catalogue with a bundled offline fallback, imports the Lospec palette you ask for, and otherwise works from your disk; the web demo above loads only when you start it.</p>
     <p class="device-note">Desktop app only: Windows and macOS. It does not run on phones or tablets.</p>
   </section>
 
@@ -425,7 +493,33 @@
   </a>
 </footer>
 
-<div class="proof-loupe" data-proof-loupe aria-hidden="true"><span class="proof-loupe__label">2× / the proof</span></div>
+<div class="proof-loupe" data-proof-loupe aria-hidden="true">
+  <div class="proof-loupe__lens" data-proof-loupe-lens></div>
+  <span class="proof-loupe__label" data-proof-loupe-label>2× / pixel loupe</span>
+</div>
+
+<dialog class="lightbox" id="proof-lightbox" closedby="any" aria-labelledby="lightbox-title">
+  <div class="lightbox__bar">
+    <span class="lightbox__count" data-lightbox-count>01 / 06</span>
+    <div class="lightbox__actions">
+      <button type="button" class="lightbox__btn" data-lightbox-zoom aria-pressed="false">1:1 pixels</button>
+      <button type="button" class="lightbox__btn" data-lightbox-prev aria-label="Previous proof">←</button>
+      <button type="button" class="lightbox__btn" data-lightbox-next aria-label="Next proof">→</button>
+      <form method="dialog">
+        <button type="submit" class="lightbox__close" autofocus>Close</button>
+      </form>
+    </div>
+  </div>
+  <div class="lightbox__stage" data-lightbox-stage></div>
+  <div class="lightbox__foot">
+    <div>
+      <h1 class="lightbox__title" id="lightbox-title" data-lightbox-title></h1>
+      <p class="lightbox__spec" data-lightbox-spec></p>
+      <p class="lightbox__note" data-lightbox-note></p>
+    </div>
+    <a class="lightbox__raw" data-lightbox-raw href="#" target="_blank" rel="noopener">Open full file <span aria-hidden="true">→</span></a>
+  </div>
+</dialog>
 
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>

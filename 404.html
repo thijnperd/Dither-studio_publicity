@@ -52,6 +52,7 @@
       </figure>
 
       <div class="missing__loupe" data-loupe aria-hidden="true">
+        <div class="missing__loupe-lens" data-loupe-lens></div>
         <span>Looking for the proof</span>
       </div>
     </div>
@@ -77,17 +78,21 @@
 (() => {
   const frame = document.querySelector('.missing__frame');
   const loupe = document.querySelector('[data-loupe]');
+  const lens = document.querySelector('[data-loupe-lens]');
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
-  if (!frame || !loupe || !fine.matches) return;
+  if (!frame || !loupe || !lens || !fine.matches) return;
 
   const hide = () => loupe.classList.remove('is-visible');
   const show = (event) => {
     const rect = frame.getBoundingClientRect();
     const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
     const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-    loupe.style.setProperty('--x', event.clientX + 'px');
-    loupe.style.setProperty('--y', event.clientY + 'px');
-    loupe.style.backgroundPosition = (x * 100).toFixed(2) + '% ' + (y * 100).toFixed(2) + '%';
+    const pad = 100;
+    const lx = Math.max(pad, Math.min(window.innerWidth - pad, event.clientX));
+    const ly = Math.max(pad, Math.min(window.innerHeight - pad - 24, event.clientY));
+    loupe.style.setProperty('--x', lx + 'px');
+    loupe.style.setProperty('--y', ly + 'px');
+    lens.style.backgroundPosition = (x * 100).toFixed(2) + '% ' + (y * 100).toFixed(2) + '%';
     loupe.classList.add('is-visible');
   };
   frame.addEventListener('pointerenter', show, { passive: true });
