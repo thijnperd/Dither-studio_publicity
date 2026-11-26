@@ -1519,6 +1519,20 @@ body.no-js .beat:last-child { margin-bottom: 0; }
   font: 400 13px/1.7 var(--mono);
 }
 
+.byline__link {
+  color: var(--ivory);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  transition: color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+}
+
+.byline__link:focus-visible {
+  color: var(--ivory);
+  border-color: var(--lapis);
+  outline: 2px solid var(--lapis);
+  outline-offset: 3px;
+}
+
 .byline__github {
   display: inline-flex;
   align-items: center;
@@ -2125,6 +2139,7 @@ html[data-motion="reduce"] .motion-toggle__thumb {
   .button:hover { background: #fff; }
   .sub:hover { color: var(--ivory); border-bottom-color: var(--lapis); }
   .byline__github:hover { color: var(--ivory); border-color: var(--lapis); }
+  .byline__link:hover { color: var(--ivory); border-color: var(--lapis); }
 
   .demo__start:hover {
     transform: translate(-2px, -2px);

@@ -263,3 +263,5 @@ and data. All three are OFL and live in `assets/fonts/` with their licence
 files, so the page fetches no font from a third party. The stylesheet points at
 them with `@font-face`, which is also why the site still works from a local
 folder.
+
+More tools at [thijnperd.github.io](https://thijnperd.github.io/).
