@@ -28,7 +28,8 @@
         "rule": "cream-palette",
         "value": "*",
         "files": [
-          "404.html"
+          "404.html",
+          "mascot/index.html"
         ],
         "createdAt": "2026-11-09T09:25:26.711Z",
         "reason": "The 404 is printed on Dither Studio's ivory paper stock; the near-black ink carries the contrast. This is the brand's paper, not a default cream surface."

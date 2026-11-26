@@ -1,122 +1,116 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-labelledby="mote-title mote-desc">
-  <title id="mote-title">Mote, the Dither Studio press apprentice</title>
-  <desc id="mote-desc">An ivory ink drop with a rectangular bite out of its left shoulder, one square ink eye, a lapis loupe set over the other eye, a black printer's apron, a print test strip in its left hand, and one loose out-of-register pixel.</desc>
+  <title id="mote-title">Mote, the Dither Studio apprentice</title>
+  <desc id="mote-desc">An ivory ink drop wearing a slate printer's apron, a head-mounted lapis press loupe over one eye, a stepped pixel bite out of its upper-left shoulder with one loose ivory-and-lapis pixel floating free, and a calibration proof strip in its left hand.</desc>
+
   <defs>
-    <pattern id="mote-halftone" width="14" height="14" patternUnits="userSpaceOnUse">
-      <circle cx="3.5" cy="3.5" r="2.05" fill="#0B0D12" opacity="0.16"/>
+    <pattern id="mote-halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2.2" fill="#7E93BE"/>
+      <circle cx="9" cy="9" r="2.2" fill="#7E93BE"/>
     </pattern>
     <pattern id="mote-lens-dots" width="8" height="8" patternUnits="userSpaceOnUse">
-      <circle cx="4" cy="4" r="1.05" fill="#7E93BE" opacity="0.55"/>
+      <circle cx="2" cy="2" r="1.4" fill="#7E93BE"/>
+      <circle cx="6" cy="6" r="1.4" fill="#7E93BE"/>
     </pattern>
     <clipPath id="mote-body-clip">
-      <path d="M331 82C364 120 405 146 439 184C478 231 496 301 485 378C473 464 403 538 317 548C227 558 158 491 149 400C141 320 168 250 222 192L264 192V146H218C249 129 292 106 331 82Z"/>
+      <path d="M 322 104 C 374 152, 444 242, 444 358 C 444 452, 396 508, 320 508 C 244 508, 196 452, 196 358 C 196 320, 204 282, 218 248 L 248 248 L 248 208 L 284 208 L 284 166 C 296 142, 308 122, 322 104 Z"/>
     </clipPath>
   </defs>
 
   <g id="mote">
-    <g id="mote-ground" stroke="#7E93BE" stroke-width="3" stroke-linecap="round" opacity="0.8">
-      <path d="M160 583H232" opacity="0.72"/>
-      <path d="M290 583H354" opacity="0.38"/>
-      <path d="M400 583H486"/>
-      <path d="M160 576V590M486 576V590" opacity="0.7"/>
-      <path d="M246 583H274" opacity="0.2"/>
+    <g id="mote-ground">
+      <line x1="186" y1="564" x2="454" y2="564" stroke="#7E93BE" stroke-width="5" stroke-linecap="square"/>
+      <line x1="320" y1="554" x2="320" y2="574" stroke="#7E93BE" stroke-width="4" stroke-linecap="square"/>
     </g>
 
     <g id="mote-body-group">
       <g id="mote-feet">
-        <path d="M211 525H276Q283 525 283 532V562Q283 569 276 569H218Q211 569 211 562Z" fill="#0B0D12"/>
-        <path d="M350 529H425Q432 529 432 536L427 566Q426 573 419 573H357Q350 573 350 566Z" fill="#0B0D12" transform="rotate(-1.2 389 550)"/>
-        <path d="M216 558H278M355 562H423" stroke="#7E93BE" stroke-width="4" stroke-linecap="round" opacity="0.88"/>
-      </g>
+        <path d="M 248 494 L 304 494 L 304 548 Q 304 560 290 560 L 242 560 Q 230 560 230 548 L 230 544 Q 230 532 248 532 Z" fill="#121722" stroke="#0B0D12" stroke-width="8" stroke-linejoin="round"/>
+        <rect x="242" y="544" width="54" height="8" fill="#7E93BE"/>
+        <rect x="246" y="534" width="16" height="6" fill="#EFEADF"/>
 
-      <g id="mote-proof-strip" transform="rotate(17 127 469)">
-        <path d="M112 461H141V532L134 526L127 533L120 527L112 533Z" fill="#EFEADF" stroke="#0B0D12" stroke-width="4" stroke-linejoin="round"/>
-        <rect x="117" y="468" width="19" height="5" fill="#0B0D12"/>
-        <circle cx="121" cy="482" r="2" fill="#0B0D12"/>
-        <circle cx="128" cy="482" r="2" fill="#0B0D12"/>
-        <circle cx="135" cy="482" r="2" fill="#0B0D12"/>
-        <rect x="122" y="492" width="10" height="10" fill="#7E93BE"/>
-        <path d="M121 510H133M121 516H129" stroke="#0B0D12" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <path d="M 336 494 L 392 494 L 392 532 Q 410 532 410 544 L 410 548 Q 410 560 398 560 L 350 560 Q 336 560 336 548 Z" fill="#121722" stroke="#0B0D12" stroke-width="8" stroke-linejoin="round"/>
+        <rect x="344" y="544" width="54" height="8" fill="#7E93BE"/>
+        <rect x="378" y="534" width="16" height="6" fill="#EFEADF"/>
       </g>
 
       <g id="mote-left-arm">
-        <path d="M176 390C154 405 135 428 127 449C117 451 111 458 112 467C113 476 121 481 129 478C138 475 143 467 141 456C147 437 161 419 185 403Z" fill="#EFEADF" stroke="#0B0D12" stroke-width="6" stroke-linejoin="round"/>
-        <path d="M124 466C120 469 118 473 119 477M134 466C133 471 135 475 138 478" fill="none" stroke="#0B0D12" stroke-width="4" stroke-linecap="round"/>
-        <path d="M114 456C108 455 104 450 105 445" fill="none" stroke="#0B0D12" stroke-width="5" stroke-linecap="round"/>
-        <path d="M126 447L139 455" fill="none" stroke="#7E93BE" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 212 378 C 180 380, 162 390, 148 394 C 136 398, 130 382, 142 372 C 160 360, 184 354, 212 356 Z" fill="#EFEADF" stroke="#0B0D12" stroke-width="8" stroke-linejoin="round"/>
+        <g id="mote-proof-strip">
+          <rect x="114" y="316" width="50" height="94" rx="4" fill="#EFEADF" stroke="#0B0D12" stroke-width="8" stroke-linejoin="round"/>
+          <rect x="124" y="326" width="30" height="16" fill="#0B0D12"/>
+          <rect x="124" y="346" width="30" height="16" fill="#121722"/>
+          <rect x="124" y="366" width="30" height="16" fill="#7E93BE"/>
+          <rect x="124" y="386" width="30" height="14" fill="#D6D1C6"/>
+        </g>
+        <circle cx="152" cy="388" r="14" fill="#EFEADF" stroke="#0B0D12" stroke-width="8"/>
       </g>
 
-      <path id="mote-body-shape" d="M331 82C364 120 405 146 439 184C478 231 496 301 485 378C473 464 403 538 317 548C227 558 158 491 149 400C141 320 168 250 222 192L264 192V146H218C249 129 292 106 331 82Z" fill="#EFEADF" stroke="#0B0D12" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M 432 362 C 454 366, 464 384, 456 402 C 450 416, 434 418, 424 404 Z" fill="#EFEADF" stroke="#0B0D12" stroke-width="8" stroke-linejoin="round"/>
+
+      <path id="mote-body-shape" d="M 322 104 C 374 152, 444 242, 444 358 C 444 452, 396 508, 320 508 C 244 508, 196 452, 196 358 C 196 320, 204 282, 218 248 L 248 248 L 248 208 L 284 208 L 284 166 C 296 142, 308 122, 322 104 Z" fill="#EFEADF" stroke="#0B0D12" stroke-width="9" stroke-linejoin="round"/>
 
       <g clip-path="url(#mote-body-clip)">
-        <ellipse cx="360" cy="477" rx="128" ry="85" fill="#D6D1C6" opacity="0.38"/>
-        <path d="M156 320C154 400 182 467 230 512L202 541C169 505 148 444 150 365Z" fill="url(#mote-halftone)"/>
-        <path d="M264 178C276 186 282 198 281 211" fill="none" stroke="#0B0D12" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
-        <path d="M441 329C450 333 457 340 461 349" fill="none" stroke="#0B0D12" stroke-width="2.5" stroke-linecap="round" opacity="0.25"/>
+        <path d="M 364 128 C 422 204, 450 288, 448 370 C 446 462, 404 512, 324 512 L 380 512 C 444 494, 462 414, 462 332 C 462 236, 404 154, 364 128 Z" fill="#D6D1C6"/>
+        <path d="M 360 158 C 400 220, 430 286, 432 362 C 434 428, 402 468, 366 478 L 448 478 L 448 158 Z" fill="url(#mote-halftone)"/>
+        <rect x="282" y="164" width="16" height="44" fill="#7E93BE"/>
+        <rect x="246" y="206" width="52" height="14" fill="#7E93BE"/>
+        <rect x="246" y="206" width="16" height="42" fill="#7E93BE"/>
+        <rect x="216" y="246" width="46" height="14" fill="#7E93BE"/>
       </g>
 
-      <path d="M264 192V146" fill="none" stroke="#7E93BE" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
-
-      <g id="mote-face">
-        <path d="M262 234L297 229" fill="none" stroke="#0B0D12" stroke-width="5.5" stroke-linecap="round"/>
-        <g id="mote-eye">
-          <rect x="274" y="248" width="30" height="46" rx="2" fill="#7E93BE" opacity="0.72" transform="rotate(-2 289 271)"/>
-          <rect x="269" y="243" width="30" height="46" rx="2" fill="#0B0D12" transform="rotate(-2 284 266)"/>
-        </g>
-        <path id="mote-mouth" d="M303 332C317 334 331 331 344 324" fill="none" stroke="#0B0D12" stroke-width="7" stroke-linecap="round"/>
-      </g>
+      <path d="M 218 248 L 248 248 L 248 208 L 284 208 L 284 166" fill="none" stroke="#0B0D12" stroke-width="8" stroke-linejoin="miter"/>
 
       <g id="mote-apron">
-        <path d="M242 355C280 338 352 337 396 356C408 361 412 368 413 379L426 491C428 508 416 519 399 520H248C231 519 220 508 222 491L234 379C235 368 237 361 242 355Z" fill="#0B0D12"/>
-        <path d="M242 355C280 338 352 337 396 356" fill="none" stroke="#7E93BE" stroke-width="2" stroke-linecap="round" opacity="0.38"/>
-        <path d="M229 453C216 457 208 466 207 477C206 486 211 493 219 496L215 510" fill="none" stroke="#0B0D12" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M229 453C216 457 208 466 207 477C206 486 211 493 219 496L215 510" fill="none" stroke="#7E93BE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
-        <path d="M230 486L237 382M416 488L409 388" stroke="#7E93BE" stroke-width="2" opacity="0.58"/>
-        <path d="M253 386H262M253 401H260M253 416H262M253 431H260" stroke="#7E93BE" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-        <path d="M236 506H410" stroke="#7E93BE" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+        <path d="M 256 356 L 244 316 L 262 314 L 276 356 Z" fill="#121722" stroke="#0B0D12" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M 384 356 L 396 316 L 378 314 L 364 356 Z" fill="#121722" stroke="#0B0D12" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M 254 354 L 386 354 L 390 394 L 414 464 C 398 486, 364 496, 320 496 C 276 496, 242 486, 226 464 L 250 394 Z" fill="#121722" stroke="#0B0D12" stroke-width="8" stroke-linejoin="round"/>
+        <rect x="244" y="386" width="152" height="10" fill="#7E93BE"/>
+        <path d="M 234 466 C 256 482, 286 488, 320 488 C 354 488, 384 482, 406 466" fill="none" stroke="#7E93BE" stroke-width="6" stroke-linecap="round"/>
 
         <g id="mote-pocket">
-          <g transform="rotate(-3 360 437)">
-            <rect x="338" y="419" width="50" height="33" fill="#EFEADF"/>
-            <rect x="344" y="425" width="6" height="6" fill="#0B0D12"/>
-            <path d="M354 430H376M354 436H369" stroke="#0B0D12" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
-          </g>
-          <path d="M330 438H390L386 490H335Z" fill="#121722" stroke="#7E93BE" stroke-width="2"/>
-          <path d="M341 451H377" stroke="#7E93BE" stroke-width="2" opacity="0.45"/>
+          <rect x="334" y="404" width="52" height="50" rx="4" fill="#0B0D12" stroke="#7E93BE" stroke-width="4"/>
+          <rect x="344" y="396" width="32" height="22" fill="#EFEADF" stroke="#0B0D12" stroke-width="4"/>
+          <line x1="350" y1="404" x2="370" y2="404" stroke="#7E93BE" stroke-width="4"/>
         </g>
 
         <g id="mote-registration">
-          <path d="M303 412V442M288 427H318" stroke="#D6D1C6" stroke-width="4" stroke-linecap="round" opacity="0.3"/>
-          <path d="M298 407V437M283 422H313" stroke="#7E93BE" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="298" cy="422" r="16" fill="none" stroke="#7E93BE" stroke-width="1.5" opacity="0.5"/>
+          <circle cx="278" cy="430" r="14" fill="none" stroke="#EFEADF" stroke-width="4"/>
+          <line x1="278" y1="410" x2="278" y2="450" stroke="#EFEADF" stroke-width="3.5"/>
+          <line x1="258" y1="430" x2="298" y2="430" stroke="#EFEADF" stroke-width="3.5"/>
+          <circle cx="278" cy="430" r="4.5" fill="#7E93BE"/>
         </g>
       </g>
 
-      <g id="mote-apron-tie-right">
-        <path d="M423 448C436 451 445 459 447 469L452 485L443 487L438 472C435 462 429 457 419 455Z" fill="#0B0D12"/>
-        <path d="M447 469L459 480M449 485L458 493" fill="none" stroke="#0B0D12" stroke-width="6" stroke-linecap="round"/>
-        <path d="M449 471L459 480M450 485L458 492" fill="none" stroke="#7E93BE" stroke-width="1.5" stroke-linecap="round" opacity="0.62"/>
+      <g id="mote-face">
+        <line x1="252" y1="240" x2="290" y2="244" stroke="#0B0D12" stroke-width="7" stroke-linecap="round"/>
+        <g id="mote-eye">
+          <rect x="253" y="259" width="32" height="32" fill="#7E93BE"/>
+          <rect x="258" y="254" width="32" height="32" fill="#0B0D12"/>
+          <rect x="276" y="260" width="9" height="9" fill="#EFEADF"/>
+        </g>
+        <path id="mote-mouth" d="M 294 318 Q 316 328 338 316" fill="none" stroke="#0B0D12" stroke-width="7" stroke-linecap="round"/>
       </g>
 
       <g id="mote-right-rig">
+        <path d="M 294 252 C 312 250, 324 252, 332 256" fill="none" stroke="#0B0D12" stroke-width="8" stroke-linecap="round"/>
+        <path d="M 412 260 L 424 258" fill="none" stroke="#0B0D12" stroke-width="10" stroke-linecap="round"/>
+        <rect x="408" y="251" width="12" height="14" rx="2" fill="#7E93BE" stroke="#0B0D12" stroke-width="4"/>
+
         <g id="mote-loupe">
-          <path d="M449 307L463 329" fill="none" stroke="#0B0D12" stroke-width="14" stroke-linecap="round"/>
-          <path d="M454 315L461 326" fill="none" stroke="#7E93BE" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
-          <circle cx="466" cy="333" r="7" fill="#0B0D12" stroke="#7E93BE" stroke-width="2"/>
-          <circle cx="407" cy="267" r="56" fill="#D6D1C6" stroke="#0B0D12" stroke-width="6"/>
-          <circle cx="407" cy="267" r="47" fill="url(#mote-lens-dots)" stroke="#7E93BE" stroke-width="10"/>
-          <circle cx="407" cy="267" r="25" fill="#EFEADF" opacity="0.18"/>
-          <circle cx="407" cy="267" r="16" fill="#0B0D12"/>
-          <path d="M389 250Q396 242 408 240" fill="none" stroke="#EFEADF" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
-          <circle cx="386" cy="218" r="3" fill="#7E93BE"/>
-          <circle cx="449" cy="316" r="3" fill="#7E93BE"/>
+          <circle cx="370" cy="264" r="46" fill="#121722" stroke="#0B0D12" stroke-width="8"/>
+          <circle cx="370" cy="264" r="38" fill="none" stroke="#7E93BE" stroke-width="6"/>
+          <circle cx="370" cy="264" r="32" fill="#EFEADF" stroke="#0B0D12" stroke-width="5"/>
+          <circle cx="370" cy="264" r="30" fill="url(#mote-lens-dots)"/>
+          <rect x="355" y="249" width="30" height="30" fill="#0B0D12"/>
+          <rect x="371" y="253" width="10" height="10" fill="#EFEADF"/>
+          <path d="M 348 246 A 26 26 0 0 1 376 238" fill="none" stroke="#7E93BE" stroke-width="4.5" stroke-linecap="round"/>
         </g>
       </g>
+    </g>
 
-      <g id="mote-spark" transform="rotate(-5 184 138)">
-        <rect x="178" y="132" width="28" height="28" fill="#7E93BE"/>
-        <rect x="171" y="126" width="28" height="28" fill="#0B0D12"/>
-      </g>
+    <g id="mote-spark">
+      <rect x="166" y="160" width="28" height="28" fill="#7E93BE" stroke="#0B0D12" stroke-width="5"/>
+      <rect x="150" y="144" width="28" height="28" fill="#EFEADF" stroke="#0B0D12" stroke-width="6"/>
     </g>
   </g>
   <style>
